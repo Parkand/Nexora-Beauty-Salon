@@ -1,0 +1,327 @@
+[
+  {
+    "original": "customer/alerts.html",
+    "route": "/customer/alerts.html",
+    "source": "app/(customer)/customer/alerts.html/page.tsx"
+  },
+  {
+    "original": "customer/booking-done.html",
+    "route": "/customer/booking-done.html",
+    "source": "app/(customer)/customer/booking-done.html/page.tsx"
+  },
+  {
+    "original": "customer/catalog.html",
+    "route": "/customer/catalog.html",
+    "source": "app/(customer)/customer/catalog.html/page.tsx"
+  },
+  {
+    "original": "customer/checkout.html",
+    "route": "/customer/checkout.html",
+    "source": "app/(customer)/customer/checkout.html/page.tsx"
+  },
+  {
+    "original": "customer/choose-branch.html",
+    "route": "/customer/choose-branch.html",
+    "source": "app/(customer)/customer/choose-branch.html/page.tsx"
+  },
+  {
+    "original": "customer/choose-staff.html",
+    "route": "/customer/choose-staff.html",
+    "source": "app/(customer)/customer/choose-staff.html/page.tsx"
+  },
+  {
+    "original": "customer/choose-time.html",
+    "route": "/customer/choose-time.html",
+    "source": "app/(customer)/customer/choose-time.html/page.tsx"
+  },
+  {
+    "original": "customer/consult.html",
+    "route": "/customer/consult.html",
+    "source": "app/(customer)/customer/consult.html/page.tsx"
+  },
+  {
+    "original": "customer/feedback.html",
+    "route": "/customer/feedback.html",
+    "source": "app/(customer)/customer/feedback.html/page.tsx"
+  },
+  {
+    "original": "customer/index.html",
+    "route": "/customer/index.html",
+    "source": "app/(customer)/customer/index.html/page.tsx"
+  },
+  {
+    "original": "customer/login.html",
+    "route": "/customer/login.html",
+    "source": "app/(customer)/customer/login.html/page.tsx"
+  },
+  {
+    "original": "customer/my-booking.html",
+    "route": "/customer/my-booking.html",
+    "source": "app/(customer)/customer/my-booking.html/page.tsx"
+  },
+  {
+    "original": "customer/my-bookings.html",
+    "route": "/customer/my-bookings.html",
+    "source": "app/(customer)/customer/my-bookings.html/page.tsx"
+  },
+  {
+    "original": "customer/my-orders.html",
+    "route": "/customer/my-orders.html",
+    "source": "app/(customer)/customer/my-orders.html/page.tsx"
+  },
+  {
+    "original": "customer/my-wallet.html",
+    "route": "/customer/my-wallet.html",
+    "source": "app/(customer)/customer/my-wallet.html/page.tsx"
+  },
+  {
+    "original": "customer/profile.html",
+    "route": "/customer/profile.html",
+    "source": "app/(customer)/customer/profile.html/page.tsx"
+  },
+  {
+    "original": "customer/reschedule.html",
+    "route": "/customer/reschedule.html",
+    "source": "app/(customer)/customer/reschedule.html/page.tsx"
+  },
+  {
+    "original": "index.html",
+    "route": "/",
+    "source": "app/(suite)/page.tsx"
+  },
+  {
+    "original": "panel/accounting.html",
+    "route": "/panel/accounting.html",
+    "source": "app/(suite)/panel/accounting.html/page.tsx"
+  },
+  {
+    "original": "panel/appointment-new.html",
+    "route": "/panel/appointment-new.html",
+    "source": "app/(suite)/panel/appointment-new.html/page.tsx"
+  },
+  {
+    "original": "panel/appointment.html",
+    "route": "/panel/appointment.html",
+    "source": "app/(suite)/panel/appointment.html/page.tsx"
+  },
+  {
+    "original": "panel/appointments.html",
+    "route": "/panel/appointments.html",
+    "source": "app/(suite)/panel/appointments.html/page.tsx"
+  },
+  {
+    "original": "panel/audit.html",
+    "route": "/panel/audit.html",
+    "source": "app/(suite)/panel/audit.html/page.tsx"
+  },
+  {
+    "original": "panel/branches.html",
+    "route": "/panel/branches.html",
+    "source": "app/(suite)/panel/branches.html/page.tsx"
+  },
+  {
+    "original": "panel/calendar.html",
+    "route": "/panel/calendar.html",
+    "source": "app/(suite)/panel/calendar.html/page.tsx"
+  },
+  {
+    "original": "panel/campaign-edit.html",
+    "route": "/panel/campaign-edit.html",
+    "source": "app/(suite)/panel/campaign-edit.html/page.tsx"
+  },
+  {
+    "original": "panel/campaigns.html",
+    "route": "/panel/campaigns.html",
+    "source": "app/(suite)/panel/campaigns.html/page.tsx"
+  },
+  {
+    "original": "panel/cash-close.html",
+    "route": "/panel/cash-close.html",
+    "source": "app/(suite)/panel/cash-close.html/page.tsx"
+  },
+  {
+    "original": "panel/commission.html",
+    "route": "/panel/commission.html",
+    "source": "app/(suite)/panel/commission.html/page.tsx"
+  },
+  {
+    "original": "panel/contract-edit.html",
+    "route": "/panel/contract-edit.html",
+    "source": "app/(suite)/panel/contract-edit.html/page.tsx"
+  },
+  {
+    "original": "panel/contracts.html",
+    "route": "/panel/contracts.html",
+    "source": "app/(suite)/panel/contracts.html/page.tsx"
+  },
+  {
+    "original": "panel/crm.html",
+    "route": "/panel/crm.html",
+    "source": "app/(suite)/panel/crm.html/page.tsx"
+  },
+  {
+    "original": "panel/customer-edit.html",
+    "route": "/panel/customer-edit.html",
+    "source": "app/(suite)/panel/customer-edit.html/page.tsx"
+  },
+  {
+    "original": "panel/customer.html",
+    "route": "/panel/customer.html",
+    "source": "app/(suite)/panel/customer.html/page.tsx"
+  },
+  {
+    "original": "panel/customers.html",
+    "route": "/panel/customers.html",
+    "source": "app/(suite)/panel/customers.html/page.tsx"
+  },
+  {
+    "original": "panel/floor.html",
+    "route": "/panel/floor.html",
+    "source": "app/(suite)/panel/floor.html/page.tsx"
+  },
+  {
+    "original": "panel/index.html",
+    "route": "/panel/index.html",
+    "source": "app/(suite)/panel/index.html/page.tsx"
+  },
+  {
+    "original": "panel/inventory.html",
+    "route": "/panel/inventory.html",
+    "source": "app/(suite)/panel/inventory.html/page.tsx"
+  },
+  {
+    "original": "panel/invoice.html",
+    "route": "/panel/invoice.html",
+    "source": "app/(suite)/panel/invoice.html/page.tsx"
+  },
+  {
+    "original": "panel/loyalty.html",
+    "route": "/panel/loyalty.html",
+    "source": "app/(suite)/panel/loyalty.html/page.tsx"
+  },
+  {
+    "original": "panel/maintenance.html",
+    "route": "/panel/maintenance.html",
+    "source": "app/(suite)/panel/maintenance.html/page.tsx"
+  },
+  {
+    "original": "panel/notifications.html",
+    "route": "/panel/notifications.html",
+    "source": "app/(suite)/panel/notifications.html/page.tsx"
+  },
+  {
+    "original": "panel/policies.html",
+    "route": "/panel/policies.html",
+    "source": "app/(suite)/panel/policies.html/page.tsx"
+  },
+  {
+    "original": "panel/pos.html",
+    "route": "/panel/pos.html",
+    "source": "app/(suite)/panel/pos.html/page.tsx"
+  },
+  {
+    "original": "panel/quality.html",
+    "route": "/panel/quality.html",
+    "source": "app/(suite)/panel/quality.html/page.tsx"
+  },
+  {
+    "original": "panel/report-detail.html",
+    "route": "/panel/report-detail.html",
+    "source": "app/(suite)/panel/report-detail.html/page.tsx"
+  },
+  {
+    "original": "panel/reports.html",
+    "route": "/panel/reports.html",
+    "source": "app/(suite)/panel/reports.html/page.tsx"
+  },
+  {
+    "original": "panel/resources.html",
+    "route": "/panel/resources.html",
+    "source": "app/(suite)/panel/resources.html/page.tsx"
+  },
+  {
+    "original": "panel/roles.html",
+    "route": "/panel/roles.html",
+    "source": "app/(suite)/panel/roles.html/page.tsx"
+  },
+  {
+    "original": "panel/segments.html",
+    "route": "/panel/segments.html",
+    "source": "app/(suite)/panel/segments.html/page.tsx"
+  },
+  {
+    "original": "panel/service-edit.html",
+    "route": "/panel/service-edit.html",
+    "source": "app/(suite)/panel/service-edit.html/page.tsx"
+  },
+  {
+    "original": "panel/service-run.html",
+    "route": "/panel/service-run.html",
+    "source": "app/(suite)/panel/service-run.html/page.tsx"
+  },
+  {
+    "original": "panel/service-stages.html",
+    "route": "/panel/service-stages.html",
+    "source": "app/(suite)/panel/service-stages.html/page.tsx"
+  },
+  {
+    "original": "panel/services.html",
+    "route": "/panel/services.html",
+    "source": "app/(suite)/panel/services.html/page.tsx"
+  },
+  {
+    "original": "panel/settings.html",
+    "route": "/panel/settings.html",
+    "source": "app/(suite)/panel/settings.html/page.tsx"
+  },
+  {
+    "original": "panel/settlement.html",
+    "route": "/panel/settlement.html",
+    "source": "app/(suite)/panel/settlement.html/page.tsx"
+  },
+  {
+    "original": "panel/settlements.html",
+    "route": "/panel/settlements.html",
+    "source": "app/(suite)/panel/settlements.html/page.tsx"
+  },
+  {
+    "original": "panel/shifts.html",
+    "route": "/panel/shifts.html",
+    "source": "app/(suite)/panel/shifts.html/page.tsx"
+  },
+  {
+    "original": "panel/staff-profile.html",
+    "route": "/panel/staff-profile.html",
+    "source": "app/(suite)/panel/staff-profile.html/page.tsx"
+  },
+  {
+    "original": "panel/staff.html",
+    "route": "/panel/staff.html",
+    "source": "app/(suite)/panel/staff.html/page.tsx"
+  },
+  {
+    "original": "panel/stock-move.html",
+    "route": "/panel/stock-move.html",
+    "source": "app/(suite)/panel/stock-move.html/page.tsx"
+  },
+  {
+    "original": "panel/suppliers.html",
+    "route": "/panel/suppliers.html",
+    "source": "app/(suite)/panel/suppliers.html/page.tsx"
+  },
+  {
+    "original": "panel/waitlist.html",
+    "route": "/panel/waitlist.html",
+    "source": "app/(suite)/panel/waitlist.html/page.tsx"
+  },
+  {
+    "original": "reference-ui/booking/index.html",
+    "route": "/reference-ui/booking/index.html",
+    "source": "app/(booking)/reference-ui/booking/index.html/page.tsx"
+  },
+  {
+    "original": "reference-ui/index.html",
+    "route": "/reference-ui/index.html",
+    "source": "app/(landing)/reference-ui/index.html/page.tsx"
+  }
+]

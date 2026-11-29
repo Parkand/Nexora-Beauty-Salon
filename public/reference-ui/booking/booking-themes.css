@@ -1,0 +1,25 @@
+.logo .night-logo{display:none}
+[data-theme="dark"] body.is-booking{color-scheme:dark;--ink:#fbf1ec;--muted:#d1bcb8;--brown:#f1b9ab;--line:#ad796846;--rose:#cd8f9b;--copper:#ae7066;background:#181216}
+[data-theme="dark"] .frame,[data-theme="dark"] .stage{background:radial-gradient(ellipse at 15% 0%,#3b2527,transparent 55%),radial-gradient(ellipse at 96% 76%,#321f25,transparent 64%),#171216}
+[data-theme="dark"] .stage::before,[data-theme="dark"] .stage::after{display:none}
+[data-theme="dark"] .header-bg,[data-theme="dark"] .topbar{background:#1c151ad6;border-color:#bd877b36}
+[data-theme="dark"] .logo img{display:none}[data-theme="dark"] .logo .night-logo{display:block;color:#f7c0b2;width:100%;direction:ltr;text-align:left;line-height:1.1}[data-theme="dark"] .night-logo strong{font-family:Arial,sans-serif;font-size:1.52em;letter-spacing:.075em}[data-theme="dark"] .night-logo small{display:block;font:600 .47em/1.25 Arial,sans-serif;letter-spacing:.29em;margin-top:.58em}
+[data-theme="dark"] .sheet,[data-theme="dark"] .step{background:linear-gradient(145deg,#251a1e,#1c1519);border-color:#bb84753d;box-shadow:0 10px 42px #0d080a49}
+[data-theme="dark"] .step-title .compact{background:#5c363e;color:#ffd7cb}
+[data-theme="dark"] .marker{background:linear-gradient(140deg,#d18f7f,#ffbcaa);color:#2d191a}
+[data-theme="dark"] .card,[data-theme="dark"] .time{background:linear-gradient(155deg,#35272c,#231a1e);color:var(--ink);border-color:#a7756e42;box-shadow:0 2px 10px #100b0c55}
+[data-theme="dark"] .card.active{background:linear-gradient(150deg,#603c43,#322226);border-color:#e7a699;box-shadow:0 0 .82em #eb99803d}
+[data-theme="dark"] .services .card.chosen:not(.active) .check{background:#694344;color:#ffdbcf}
+[data-theme="dark"] .service-icon,[data-theme="dark"] .card .chip,[data-theme="dark"] .rating span{color:#f1b9ab}
+[data-theme="dark"] .time.active{background:linear-gradient(115deg,#7b4c58,#af7078);border-color:#eaa697;color:#fff8f4}
+[data-theme="dark"] .action{background:#33262b;color:#ffd1c3}
+[data-theme="dark"] .back,[data-theme="dark"] .pay{background:linear-gradient(115deg,#ae746a,#f6baaa);color:#2d1919;border:1px solid #ecc0ad80;box-shadow:0 0 .95em #d285754b}
+[data-theme="dark"] .invoice{background:linear-gradient(145deg,#312329,#231a1e 72%,#281d20);border-color:#d18f7c49;box-shadow:0 1em 2.8em #09060858}
+[data-theme="dark"] .totals{border-color:#aa7a7160}
+[data-theme="dark"] .total.discount span:last-child{color:#ecb1a4}
+[data-theme="dark"] .deposit{background:#55363c;color:#ffd5ca}
+[data-theme="dark"] .dialog{background:#2c2025;color:var(--ink);border-color:#cc8d7970}
+[data-theme="dark"] .dialog .dialog-list :is(button,a),[data-theme="dark"] .dialog input{background:#3a2a30;color:var(--ink);border-color:#c3817750}
+[data-theme="dark"] .notice{background:#f2b9aa;color:#271819}
+@media(max-width:900px){[data-theme="dark"] .logo .night-logo{width:min(32vw,140px)}}
+@media(max-width:900px){body.is-booking .notice{bottom:calc(62px + env(safe-area-inset-bottom))}}

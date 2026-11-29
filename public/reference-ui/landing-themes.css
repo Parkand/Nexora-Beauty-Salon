@@ -1,0 +1,20 @@
+:root[data-theme="light"]{--bg:#f7eee5;--panel:#fff8ef;--fg:#2d201d;--muted:#66514b;--rose:#8a4d45;--line:#c8957c51}
+[data-theme="light"] body{background:radial-gradient(ellipse at 0 0,#ead4c6,transparent 56%),radial-gradient(ellipse at 100% 35%,#f5dfd3,transparent 52%),var(--bg)}
+[data-theme="light"] .header{background:#fff8efb0}
+[data-theme="light"] .brand{color:#7b443b}
+[data-theme="light"] .hero{background:radial-gradient(ellipse at 83% 24%,#fff9f1,transparent 78%),#eed4c6}
+[data-theme="light"] .portrait::after{background:linear-gradient(to left,#f4e2d7 0%,#f2ddd4b0 14%,transparent 52%),linear-gradient(to top,#b884753f,transparent 36%)}
+[data-theme="light"] .eyebrow i{background:#a06052;box-shadow:0 0 12px #c7826a68}
+[data-theme="light"] .lead{color:#6d413a}
+[data-theme="light"] .feature-icon{background:linear-gradient(140deg,#f6ded4,#fbede3);border-color:#b879644c}
+[data-theme="light"] .primary{background:linear-gradient(110deg,#9c5c51,#e1a595 55%,#f1c5b4);border-color:#a7695755;color:#351e1b;box-shadow:0 9px 28px #b4735c3e}
+[data-theme="light"] .primary>svg:first-child{color:inherit}
+[data-theme="light"] .service{background:#f4e0d4}
+[data-theme="light"] .service::before{background:linear-gradient(to left,#f7e5d9 23%,#efd4c5bb 50%,transparent 87%)}
+[data-theme="light"] .service-copy>span{color:#5f4942}
+[data-theme="light"] .more{background:#fff4e9e6;border-color:#aa71636b}
+[data-theme="light"] .about{background:#fff6ecb8}
+[data-theme="light"] dialog{background:#fff8f0;box-shadow:0 20px 70px #66392c40}
+[data-theme="light"] .panel-links a{background:#efdbd17a}
+[data-theme="light"] .panel-links a:hover{background:#efdbd1}
+@media(max-width:700px){[data-theme="light"] .header{background:transparent}[data-theme="light"] .header .brand,[data-theme="light"] .header .menu{color:#ffe2d7}[data-theme="light"] .hero{background:none}[data-theme="light"] .portrait::after{background:linear-gradient(180deg,#1c1317a0,transparent 27%,transparent 50%,#f4e6dc 98%)}[data-theme="light"] .service::before{background:linear-gradient(0deg,#fff0e6 1%,#f4dfd4e6 25%,transparent 70%)}[data-theme="light"] .bottom{background:#fcf0e6f5}[data-theme="light"] .bottom>*{color:#6e514b}[data-theme="light"] .bottom [aria-current]{color:#8a4d45}[data-theme="light"] .bottom [aria-current] svg{fill:#c38373}}
