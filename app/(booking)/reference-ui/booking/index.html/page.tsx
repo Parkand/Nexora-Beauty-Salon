@@ -1,9 +1,10 @@
-import { ReferencePage, ReferenceTheme, ReferenceDialog, ReferenceLink } from "@/components/reference";
+import { ReferenceBookingPageClient } from "./ReferenceBookingPageClient";
+import { ReferenceTheme, ReferenceDialog, ReferenceLink } from "@/components/reference";
 import type { CSSProperties } from "react";
 import { BookingArea, BookingButton, BookingFrame } from "@/components/reference";
 import type { Metadata } from "next";
 export const metadata: Metadata = {"title":"نکسورا | رزرو سالن زیبایی"};
-export default function Page(){ return <ReferencePage booking>
+export default function Page(){ return <ReferenceBookingPageClient>
 {"\n"}
 <nav className={"booking-tools"} aria-label={"خانه و تنظیم ظاهر"}><ReferenceLink attrs={{"className":"theme-home","href":"/reference-ui/index.html"}}><svg viewBox={"0 0 24 24"} aria-hidden={"true"}><path d={"m3 10 9-7 9 7M5 9v12h5v-6h4v6h5V9"}></path></svg>{"صفحهٔ اصلی"}</ReferenceLink><ReferenceTheme /></nav>
 {"\n"}
@@ -17,4 +18,4 @@ export default function Page(){ return <ReferencePage booking>
 {"\n"}
 
 {"\n"}
-</ReferencePage>; }
+</ReferenceBookingPageClient>; }

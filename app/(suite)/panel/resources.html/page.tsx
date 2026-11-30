@@ -1,12 +1,12 @@
-import { SuitePage, SuiteNode } from "@/components/suite";
+import { PanelResourcesPageClient } from "./PanelResourcesPageClient";
+import { SuiteNode } from "@/components/suite";
 import type { Metadata } from "next";
 import { ResourceFilters } from "./ResourceFilters";
 import { ResourcesTable } from "./ResourcesTable";
-import { resourceRows } from "./resources-data";
 export const metadata: Metadata = {"title":"منابع، صندلی و تجهیزات | نکسورا"};
 export default function Page() {
   return (
-    <SuitePage rows={resourceRows}>
+    <PanelResourcesPageClient>
 <a href={"#main"} className={"skip btn"}>{"رفتن به محتوای اصلی"}</a>
 <header className={"top"}>
 <div className={"topinner"}>
@@ -243,6 +243,6 @@ export default function Page() {
 </footer>
 </main>
 </div>
-</SuitePage>
+</PanelResourcesPageClient>
   );
 }

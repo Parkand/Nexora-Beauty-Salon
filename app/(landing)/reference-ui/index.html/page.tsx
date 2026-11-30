@@ -1,7 +1,8 @@
-import { ReferencePage, ReferenceTheme, ReferenceDialog, ReferenceLink, ReferenceButton } from "@/components/reference";
+import { ReferenceLandingPageClient } from "./ReferenceLandingPageClient";
+import { ReferenceTheme, ReferenceDialog, ReferenceLink, ReferenceButton } from "@/components/reference";
 import type { Metadata } from "next";
 export const metadata: Metadata = {"title":"نکسورا | رزرو آنلاین سالن زیبایی","description":"خدمات زیبایی نکسورا را ببینید و نوبت دلخواهتان را آنلاین رزرو کنید."};
-export default function Page(){ return <ReferencePage>
+export default function Page(){ return <ReferenceLandingPageClient>
 {"\n"}
 <svg xmlns={"http://www.w3.org/2000/svg"} className={"sprite"} aria-hidden={"true"}>{"\n"}<symbol id={"i-menu"} viewBox={"0 0 24 24"}><path d={"M3 6h18M3 12h18M3 18h18"}></path></symbol>{"\n"}<symbol id={"i-close"} viewBox={"0 0 24 24"}><path d={"m5 5 14 14M19 5 5 19"}></path></symbol>{"\n"}<symbol id={"i-calendar"} viewBox={"0 0 24 24"}><rect x={"3"} y={"5"} width={"18"} height={"16"} rx={"2"}></rect><path d={"M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2m-8 3h2"}></path></symbol>{"\n"}<symbol id={"i-arrow"} viewBox={"0 0 24 24"}><path d={"M20 12H4m7-7-7 7 7 7"}></path></symbol>{"\n"}<symbol id={"i-person"} viewBox={"0 0 24 24"}><circle cx={"12"} cy={"7"} r={"4"}></circle><path d={"M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z"}></path></symbol>{"\n"}<symbol id={"i-spark"} viewBox={"0 0 24 24"}><path d={"M10 2c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Zm9 12v7m-3.5-3.5h7M20 2v5m-2.5-2.5h5"}></path></symbol>{"\n"}<symbol id={"i-flower"} viewBox={"0 0 24 24"}><path d={"M12 12C5 13 4 5 8 5c2-4 7-3 8 1 5 0 5 7 0 8-3 1-4-2-4-2Zm0 0v10m0-2c0-3-3-4-6-4 0 3 2 5 6 4Zm0 1c1-3 3-5 6-5 0 3-2 5-6 5Z"}></path></symbol>{"\n"}<symbol id={"i-home"} viewBox={"0 0 24 24"}><path d={"m2 10 10-8 10 8M5 9v12h5v-6h4v6h5V9"}></path></symbol>{"\n"}<symbol id={"i-bag"} viewBox={"0 0 24 24"}><rect x={"4"} y={"7"} width={"16"} height={"14"} rx={"2"}></rect><path d={"M9 10V6a3 3 0 0 1 6 0v4"}></path></symbol>{"\n"}<symbol id={"i-plus"} viewBox={"0 0 24 24"}><path d={"M5 12h14m-7-7v14"}></path></symbol>{"\n"}<symbol id={"i-logo"} viewBox={"0 0 40 40"}><path d={"M5 33V8q0-3 3-3h1l22 25V10q0-5 5-5v27q0 3-3 3h-1L10 11v17q0 5-5 5Zm12-24 10 11"}></path></symbol>{"\n"}</svg>
 {"\n"}
@@ -17,4 +18,4 @@ export default function Page(){ return <ReferencePage>
 {"\n"}
 <ReferenceDialog />
 {"\n"}
-</ReferencePage>; }
+</ReferenceLandingPageClient>; }
