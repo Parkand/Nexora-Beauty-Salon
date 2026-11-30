@@ -1,0 +1,57 @@
+.page {
+  width: min(100% - 2rem, 64rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 5vw, 4rem);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  border-radius: clamp(1.2rem, 4vw, 2.25rem);
+  background: var(--surface);
+  box-shadow: 0 24px 72px var(--shadow);
+}
+
+.content { min-width: 0; padding: clamp(1.3rem, 5vw, 4rem); }
+.back { display: inline-flex; gap: .45em; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: .88rem; }
+.back:hover { text-decoration: underline; text-underline-offset: .25em; }
+.heading { margin-block: clamp(1rem, 3.4vw, 2.35rem) 1.35rem; }
+.heading h1 { font-size: clamp(1.65rem, 3.3vw, 2.65rem); letter-spacing: normal; }
+.heading > p:last-child { margin-block-start: .65rem; color: var(--muted); }
+.form { display: grid; gap: .95rem; }
+.form input[name] { min-height: 3.15rem; border-radius: .85rem; padding-inline: .85rem; }
+.form input:hover { border-color: var(--gold); }
+.form button { min-height: 3.2rem; margin-block-start: .3rem; }
+.alert { margin-block-end: 1rem; padding: .7rem .9rem; border: 1px solid var(--stroke); border-inline-start: .25rem solid var(--accent); border-radius: .8rem; color: var(--text); background: var(--soft); }
+.help { margin-block-start: 1.2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--stroke); color: var(--muted); font-size: .84rem; }
+
+.brandPanel {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .65rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+  border-inline-start: 1px solid var(--stroke);
+  color: var(--accent);
+  background:
+    radial-gradient(ellipse at 45% 33%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 65%),
+    linear-gradient(150deg, var(--side), var(--soft));
+}
+.flower { width: min(85%, 14.5rem); height: auto; stroke-width: 1.15; }
+.wordmark { font: 600 clamp(1.35rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: .17em; }
+.wordmark span { display: block; margin-block-start: .3rem; font: 700 .65rem/1.45 Arial, sans-serif; letter-spacing: .24em; }
+.tagline { color: var(--muted); font-size: .87rem; }
+
+@media (max-width: 700px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .brandPanel { grid-row: 1; border-inline-start: 0; border-block-end: 1px solid var(--stroke); padding-block: 1.05rem; gap: .32rem; }
+  .flower { width: 4rem; }
+  .tagline { display: none; }
+}
