@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on
+-- Invoke while connected to the maintenance database as the provisioner.
+DO $$
+BEGIN
+  IF current_database() <> 'postgres' THEN RAISE EXCEPTION 'Expected the maintenance database postgres'; END IF;
+  IF EXISTS (SELECT FROM pg_database WHERE datname = 'nexora_beauty_salon') THEN RAISE EXCEPTION 'Nexora database already exists; do not reprovision'; END IF;
+  IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'nexora_beauty_app') THEN RAISE EXCEPTION 'Nexora role already exists; do not reprovision'; END IF;
+END $$;
+CREATE ROLE nexora_beauty_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+\password nexora_beauty_app
+CREATE DATABASE nexora_beauty_salon TEMPLATE template0 ENCODING 'UTF8';
+REVOKE ALL ON DATABASE nexora_beauty_salon FROM PUBLIC;
+\connect nexora_beauty_salon
+\ir migrations/0001_booking_core.sql
