@@ -1,0 +1,95 @@
+'use server';
+
+import { randomUUID } from 'node:crypto';
+import { cookies, headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { checkPassword, cookieName, currentToken, db, digest, newToken, session, uuid } from '@/lib/nexora-local';
+
+const val = (f:FormData,k:string) => typeof f.get(k)==='string' ? String(f.get(k)).trim() : '';
+const base = '/panel/pos.html';
+const result = (code:string,id='') => redirect(`${base}?result=${code}${id ? `&id=${id}` : ''}`);
+class Rejected extends Error {}
+function reject(code:string):never { throw new Rejected(code); }
+// Deliberately local-only. The framework also enforces matching Origin/Host for actions.
+async function localPost() {
+  const h = await headers();
+  if(h.get('origin') !== 'http://127.0.0.1:3195' || h.get('host') !== '127.0.0.1:3195') throw new Error('Unexpected local origin');
+}
+export async function signIn(f:FormData) {
+  await localPost();
+  const username = val(f,'username').toLowerCase();
+  const password = f.get('password');
+  const failure = '/customer/login.html?error=credentials';
+  if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username) || typeof password!=='string' || Buffer.byteLength(password)<12 || Buffer.byteLength(password)>256) redirect(failure);
+  const sql=db();
+  const old=await currentToken();
+  const next=newToken();
+  const who=await sql.begin(async tx=>{
+    // A single bounded local throttle prevents username spraying without creating buckets for arbitrary input.
+    const [limit]=await tx`insert into salon.login_limits values ('local',1,now()+interval '5 minutes') on conflict (bucket) do update set attempt_count=case when salon.login_limits.window_until<=now() then 1 else least(salon.login_limits.attempt_count+1,101) end,window_until=case when salon.login_limits.window_until<=now() then now()+interval '5 minutes' else salon.login_limits.window_until end returning attempt_count`;
+    if(limit.attempt_count>50) return 'throttled';
+    const [a]=await tx`select a.id,a.staff_id,c.password_digest from salon.local_credentials c join salon.user_accounts a on a.id=c.account_id left join salon.customers u on u.id=a.customer_id left join salon.staff s on s.id=a.staff_id where c.username=${username} and a.state='active' and coalesce(u.active,s.active,false)`;
+    if(!await checkPassword(password,a?.password_digest) || !a) return '';
+    if(old && /^[a-f0-9]{64}$/.test(old)) await tx`delete from salon.local_sessions where token_digest=${digest(old)}`;
+    await tx`delete from salon.local_sessions where expires_at<=now()`;
+    await tx`insert into salon.local_sessions values (${digest(next)},${a.id},now()+interval '8 hours')`;
+    return a.staff_id ? 'staff' : 'customer';
+  });
+  if(who==='throttled') redirect('/customer/login.html?error=throttled');
+  if(!who) redirect(failure);
+  (await cookies()).set(cookieName,next,{httpOnly:true,sameSite:'strict',path:'/',maxAge:28800,secure:false});
+  redirect(who==='staff' ? base : '/customer/my-orders.html');
+}
+export async function signOut() {
+  await localPost();
+  const token=await currentToken();
+  if(token && /^[a-f0-9]{64}$/.test(token)) await db()`delete from salon.local_sessions where token_digest=${digest(token)}`;
+  (await cookies()).delete(cookieName);
+  redirect('/customer/login.html');
+}
+export async function savePayment(f:FormData) {
+  await localPost();
+  const account=await session();
+  if(!account) redirect('/customer/login.html');
+  if(!account.staff_id) result('denied');
+  const id=val(f,'id'), action=val(f,'action'), currency=val(f,'currency');
+  const amount=val(f,'amount'), method=val(f,'method'), request=val(f,'request');
+  const reference=val(f,'reference'), payment=val(f,'payment'), reason=val(f,'reason');
+  if(!uuid(id) || !['record','reverse'].includes(action)) result('invalid');
+  if(action==='record' && (!uuid(request) || !/^[1-9][0-9]{0,18}$/.test(amount) || BigInt(amount)>9223372036854775807n || !['cash','card'].includes(method) || !['TOMAN','IRR'].includes(currency) || !reference || reference.length>100 || /[\x00-\x1f]/.test(reference))) result('invalid',id);
+  if(action==='reverse' && (!uuid(payment) || !reason || reason.length>300 || /[\x00-\x1f]/.test(reason))) result('invalid',id);
+  let outcome:string;
+  try {
+    outcome=await db().begin(async tx => {
+      const [order]=await tx`select o.branch_id,o.state,o.unit,i.total from salon.orders o join salon.invoices i on i.order_id=o.id where o.id=${id} and exists(select from salon.staff_branch_roles r join salon.role_permissions rp on rp.role_code=r.role_code join salon.branch_staff bs on bs.staff_id=r.staff_id and bs.branch_id=r.branch_id join salon.branches b on b.id=r.branch_id where r.staff_id=${account.staff_id} and r.branch_id=o.branch_id and bs.active and b.active and rp.permission_code=${`nexora.payment.${action}`}) for update of o`;
+      if(!order) reject('denied');
+      if(action==='reverse') {
+        const [p]=await tx`select p.status from salon.payments p join salon.manual_payment_log l on l.payment_id=p.id where p.id=${payment} and p.order_id=${id} and p.provider='nexora-manual'`;
+        if(!p || p.status!=='captured') reject('not-reversible');
+        await tx`update salon.payments set status='refunded' where id=${payment}`;
+        await tx`update salon.manual_payment_log set reversed_at=now(),reversed_by=${account.id},reason=${reason} where payment_id=${payment}`;
+        await tx`insert into salon.audit_events(actor_id,branch_id,action,entity_type,entity_id,details) values (${account.id},${order.branch_id},'manual_payment_reversed','payment',${payment},${tx.json({reason})})`;
+        return 'reversed';
+      }
+      const [old]=await tx`select p.order_id,p.amount,p.method,p.unit,l.reference,l.actor_id from salon.manual_payment_log l join salon.payments p on p.id=l.payment_id where l.request_id=${request}`;
+      if(old) {
+        if(old.actor_id===account.id && old.order_id===id && old.amount===amount && old.method===method && old.unit===currency && old.reference===reference) return 'already-recorded';
+        reject('duplicate');
+      }
+      if(order.state!=='confirmed' || order.unit!==currency) reject('state');
+      const [{paid,seen}]=await tx`select coalesce(sum(p.amount) filter(where status='captured'),0)::text as paid, exists(select from salon.manual_payment_log l join salon.payments q on q.id=l.payment_id where q.order_id=${id} and q.method=${method} and l.reference=${reference}) as seen from salon.payments p where p.order_id=${id}`;
+      if(seen) reject('duplicate');
+      if(BigInt(amount)>BigInt(order.total)-BigInt(paid)) reject('over');
+      const pid=randomUUID();
+      await tx`insert into salon.payments(id,order_id,unit,amount,method,provider,reference,status) values (${pid},${id},${currency},${amount},${method},'nexora-manual',${pid},'captured')`;
+      await tx`insert into salon.manual_payment_log(payment_id,actor_id,request_id,reference) values (${pid},${account.id},${request},${reference})`;
+      await tx`insert into salon.audit_events(actor_id,branch_id,action,entity_type,entity_id,details) values (${account.id},${order.branch_id},'manual_payment_recorded','payment',${pid},${tx.json({amount,currency,method})})`;
+      return 'recorded';
+    });
+  } catch(e) {
+    if(e instanceof Rejected) outcome=e.message;
+    else if((e as {code?:string}|null)?.code==='23505') outcome='duplicate';
+    else { console.error('Manual payment transaction failed'); outcome='unavailable'; }
+  }
+  result(outcome,id);
+}
