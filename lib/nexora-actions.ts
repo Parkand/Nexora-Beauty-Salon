@@ -3,7 +3,8 @@
 import { randomUUID } from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { checkPassword, cookieName, currentToken, db, digest, newToken, session, uuid } from '@/lib/nexora-local';
+import { branchAccess, checkPassword, cookieName, currentToken, db, digest, newToken, session, uuid } from '@/lib/nexora-local';
+import { branchSettingsPath, parseMinutes, parseLocale, settingsPermission } from '@/lib/nexora-branch-settings';
 
 const val = (f:FormData,k:string) => typeof f.get(k)==='string' ? String(f.get(k)).trim() : '';
 const base = '/panel/pos.html';
@@ -15,6 +16,46 @@ async function localPost() {
   const h = await headers();
   if(h.get('origin') !== 'http://127.0.0.1:3195' || h.get('host') !== '127.0.0.1:3195') throw new Error('Unexpected local origin');
 }
+export async function saveBranchSettings(f: FormData) {
+  await localPost();
+  const account = await session();
+  if (!account) redirect('/customer/login.html');
+  if (!account.staff_id) redirect(branchSettingsPath);
+
+  const branch = val(f, 'branch');
+  if (!uuid(branch)) redirect(`${branchSettingsPath}?result=denied`);
+  const url = `${branchSettingsPath}?branch=${branch}&result=`;
+  const booking = parseMinutes(val(f, 'booking_notice_minutes'));
+  const cancellation = parseMinutes(val(f, 'cancellation_minutes'));
+  const locale = parseLocale(val(f, 'locale'));
+  if (booking === null || cancellation === null || !locale) redirect(`${url}invalid`);
+
+  let outcome = 'unavailable';
+  try {
+    const sql = db();
+    const written = await sql`
+      with saved as (
+        insert into salon.branch_settings(branch_id,booking_notice_minutes,cancellation_minutes,locale)
+        select ${branch}::uuid,${booking}::integer,${cancellation}::integer,${locale}::text
+        where ${branch}::uuid in (${branchAccess(sql, account.staff_id, settingsPermission)})
+        on conflict (branch_id) do update set
+          booking_notice_minutes=excluded.booking_notice_minutes,
+          cancellation_minutes=excluded.cancellation_minutes,
+          locale=excluded.locale
+        returning branch_id,booking_notice_minutes,cancellation_minutes,locale
+      )
+      insert into salon.audit_events(actor_id,branch_id,action,entity_type,entity_id,details)
+      select ${account.id}::uuid,branch_id,'branch_settings_saved','branch_settings',branch_id,
+        jsonb_build_object('booking_notice_minutes',booking_notice_minutes,'cancellation_minutes',cancellation_minutes,'locale',locale)
+      from saved
+    `;
+    outcome = written.count === 1 ? 'saved' : 'denied';
+  } catch {
+    console.error('Branch settings transaction failed');
+  }
+  redirect(`${url}${outcome}`);
+}
+
 export async function signIn(f:FormData) {
   await localPost();
   const username = val(f,'username').toLowerCase();
@@ -33,12 +74,20 @@ export async function signIn(f:FormData) {
     if(old && /^[a-f0-9]{64}$/.test(old)) await tx`delete from salon.local_sessions where token_digest=${digest(old)}`;
     await tx`delete from salon.local_sessions where expires_at<=now()`;
     await tx`insert into salon.local_sessions values (${digest(next)},${a.id},now()+interval '8 hours')`;
-    return a.staff_id ? 'staff' : 'customer';
+    if (!a.staff_id) return 'customer';
+    const [{ manager }] = await tx`select exists (
+      select from salon.staff_branch_roles r
+      join salon.role_permissions p on p.role_code=r.role_code
+      join salon.branch_staff bs on bs.staff_id=r.staff_id and bs.branch_id=r.branch_id
+      join salon.branches b on b.id=r.branch_id
+      where r.staff_id=${a.staff_id} and bs.active and b.active and p.permission_code=${settingsPermission}
+    ) as manager`;
+    return manager ? 'manager' : 'staff';
   });
   if(who==='throttled') redirect('/customer/login.html?error=throttled');
   if(!who) redirect(failure);
   (await cookies()).set(cookieName,next,{httpOnly:true,sameSite:'strict',path:'/',maxAge:28800,secure:false});
-  redirect(who==='staff' ? base : '/customer/my-orders.html');
+  redirect(who==='manager' ? branchSettingsPath : who==='staff' ? base : '/customer/my-orders.html');
 }
 export async function signOut() {
   await localPost();
@@ -47,6 +96,30 @@ export async function signOut() {
   (await cookies()).delete(cookieName);
   redirect('/customer/login.html');
 }
+export async function updateCustomerProfile(f:FormData) {
+  await localPost();
+  const user = await session();
+  if (!user) redirect('/customer/login.html');
+  if (!user.customer_id) redirect('/panel/pos.html');
+  const profile = '/customer/profile.html';
+  const name = val(f, 'full_name');
+  const phone = val(f, 'phone_e164')
+    .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+  if (!name || name.length > 120 || /[\x00-\x1f\x7f]/.test(name) || (phone && !/^\+[1-9][0-9]{1,14}$/.test(phone))) {
+    redirect(`${profile}?result=invalid`);
+  }
+  let saved = false;
+  try {
+    const rows = await db()`update salon.customers set full_name=${name}, phone_e164=${phone || null}
+      where id=${user.customer_id} and active returning id`;
+    saved = rows.length === 1;
+  } catch {
+    redirect(`${profile}?result=unavailable`);
+  }
+  redirect(`${profile}?result=${saved ? 'saved' : 'unavailable'}`);
+}
+
 export async function savePayment(f:FormData) {
   await localPost();
   const account=await session();

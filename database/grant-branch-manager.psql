@@ -1,0 +1,28 @@
+\set ON_ERROR_STOP on
+-- Usage: psql ... -v manager_username=existing.user -v branch_code=existing-code -f grant-branch-manager.psql
+BEGIN;
+SET LOCAL lock_timeout = '10s';
+SET LOCAL search_path TO pg_catalog;
+SELECT set_config('nexora.manager_username', :'manager_username', true),
+       set_config('nexora.manager_branch_code', :'branch_code', true);
+DO $$
+DECLARE target_staff uuid; target_branch uuid;
+BEGIN
+  IF current_database() <> 'nexora_beauty_salon' THEN RAISE EXCEPTION 'Wrong database'; END IF;
+  IF NOT EXISTS (SELECT FROM nexora_meta.schema_migrations WHERE version='0004_branch_manager') THEN
+    RAISE EXCEPTION 'Apply 0004 first';
+  END IF;
+  SELECT s.id,b.id INTO target_staff,target_branch
+  FROM salon.local_credentials c
+  JOIN salon.user_accounts a ON a.id=c.account_id
+  JOIN salon.staff s ON s.id=a.staff_id
+  JOIN salon.branch_staff bs ON bs.staff_id=s.id
+  JOIN salon.branches b ON b.id=bs.branch_id
+  WHERE c.username=current_setting('nexora.manager_username')
+    AND b.code=current_setting('nexora.manager_branch_code')
+    AND a.state='active' AND s.active AND bs.active AND b.active;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Active staff account and active branch assignment required'; END IF;
+  INSERT INTO salon.staff_branch_roles (staff_id,branch_id,role_code)
+  VALUES (target_staff,target_branch,'nexora.branch_manager') ON CONFLICT DO NOTHING;
+END $$;
+COMMIT;
