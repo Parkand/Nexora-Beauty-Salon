@@ -21,17 +21,41 @@ export default async function POS({searchParams}:{searchParams:Promise<{id?:stri
  const orders=allowed.length ? await sql`select o.id,o.number,o.state,i.number as invoice_no,b.name from salon.orders o join salon.invoices i on i.order_id=o.id join salon.branches b on b.id=o.branch_id where o.branch_id=any(${sql.array(allowed,2950)}) and (${search}='' or o.number=${search} or i.number=${search}) order by i.issued_at desc,i.id limit 75` : [];
  const payments=picked ? await sql`select p.id,p.amount,p.method,p.status,l.reference,l.reason from salon.payments p left join salon.manual_payment_log l on l.payment_id=p.id where p.order_id=${picked.id} order by p.created_at desc,p.id` : [];
  const remaining=picked ? BigInt(picked.total)-payments.reduce((s,p)=>s+(p.status==='captured'?BigInt(p.amount):0n),0n) : 0n;
- return <main dir="rtl" style={{padding:'2rem'}}><Link href="/">صفحهٔ اصلی</Link><h1>صندوق · ثبت دستی پرداخت</h1><p>این صفحه فقط پرداخت خارج از سامانه را ثبت می‌کند. هیچ مبلغی برداشت یا واریز نمی‌شود.</p>
- <form action={signOut}><button>خروج</button></form>
- {result && Object.hasOwn(messages,result) && <p role="status">{messages[result]}</p>}
- {!allowed.length && <p>حساب شما مجوز صندوق برای هیچ شعبهٔ فعالی ندارد.</p>}
- {!!allowed.length && <form method="get"><label>شمارهٔ دقیق سفارش یا فاکتور <input name="q" defaultValue={search} maxLength={64} dir="ltr" /></label><button>جست‌وجو</button></form>}
- {typeof id==='string' && !picked && <p>فاکتور پیدا نشد یا دسترسی ندارید.</p>}
- {!!allowed.length && <><h2>فاکتورها</h2>{!orders.length && <p>فاکتوری پیدا نشد.</p>}<ul>{orders.map(o=><li key={o.id}><Link href={`/panel/pos.html?id=${o.id}`}>{o.invoice_no} · {o.number} · {o.name} · {states[o.state]}</Link></li>)}</ul></>}
- {picked && <section><h2>{picked.invoice_no} · {states[picked.state]}</h2><p>کل: {picked.total} {unit(picked.unit)} · مانده: {remaining.toString()} {unit(picked.unit)}</p>
- {record.includes(picked.branch_id) && remaining>0n && picked.state==='confirmed' && <form action={savePayment} style={{display:'grid',gap:8,maxWidth:430}}><input type="hidden" name="id" value={picked.id}/><input type="hidden" name="action" value="record"/><input type="hidden" name="currency" value={picked.unit}/><input type="hidden" name="request" value={randomUUID()}/><label>مبلغ ({unit(picked.unit)}) <input name="amount" inputMode="numeric" pattern="[1-9][0-9]{0,18}" required dir="ltr"/></label><label>روش <select name="method"><option value="cash">نقد</option><option value="card">کارت‌خوان</option></select></label><label>شمارهٔ رسید (بدون شمارهٔ کارت) <input name="reference" maxLength={100} required/></label><button>ثبت دستی</button></form>}
- <h3>سوابق پرداخت</h3>{!payments.length && <p>پرداختی ثبت نشده است.</p>}
- <ul>{payments.map(p=><li key={p.id}><p>{p.amount} {unit(picked.unit)} · {methods[p.method]} · {states[p.status]}{p.reference && <> · رسید: {p.reference}</>}{p.reason && <> · علت: {p.reason}</>}</p>
- {p.reference && p.status==='captured' && reverse.includes(picked.branch_id) && <form action={savePayment}><input type="hidden" name="id" value={picked.id}/><input type="hidden" name="action" value="reverse"/><input type="hidden" name="payment" value={p.id}/><label>علت برگشت ثبت <input name="reason" maxLength={300} required/></label><button>برگشت ثبت (بدون انتقال وجه)</button></form>}</li>)}</ul>
- </section>}</main>;
+ return (
+  <main className="public" dir="rtl">
+   <header className="intro">
+    <div className="intro-copy"><p className="eyebrow">مدیریت شعبه</p><h1>صندوق و پرداخت‌ها</h1><p className="lede">ثبت و برگشت پرداخت دستی فاکتورها؛ هیچ وجهی از طریق سامانه جابه‌جا نمی‌شود.</p></div>
+    <div className="actions"><Link className="btn" href="/">صفحهٔ اصلی</Link><form action={signOut}><button className="btn" type="submit">خروج</button></form></div>
+   </header>
+   {result && Object.hasOwn(messages,result) && <div className="box" role="status">{messages[result]}</div>}
+   {!allowed.length && <section className="box"><h2>دسترسی صندوق</h2><p className="note">حساب شما مجوز صندوق برای هیچ شعبهٔ فعالی ندارد.</p></section>}
+   {!!allowed.length && <section className="box" aria-labelledby="invoice-search">
+    <div className="boxhead"><h2 id="invoice-search">جست‌وجوی فاکتور</h2><span className="tag">{allowed.length.toLocaleString('fa-IR')} شعبهٔ مجاز</span></div>
+    <form method="get"><label className="field">شمارهٔ دقیق سفارش یا فاکتور <input name="q" defaultValue={search} maxLength={64} dir="ltr"/></label><div className="form-actions"><button className="btn primary" type="submit">جست‌وجو</button>{search && <Link className="btn" href="/panel/pos.html">پاک کردن جست‌وجو</Link>}</div></form>
+   </section>}
+   {typeof id==='string' && !picked && <div className="box" role="status">فاکتور پیدا نشد یا دسترسی ندارید.</div>}
+   {!!allowed.length && <section className="box" aria-labelledby="invoice-list">
+    <div className="boxhead"><h2 id="invoice-list">فاکتورها</h2><span className="tag">{orders.length.toLocaleString('fa-IR')} نتیجه</span></div>
+    {!orders.length ? <p className="note">{search ? 'فاکتوری با این شماره در شعبه‌های مجاز پیدا نشد.' : 'فعلاً فاکتوری برای نمایش در شعبه‌های مجاز وجود ندارد.'}</p> :
+     <div className="grid">{orders.map(o=><Link className="cardlink" key={o.id} href={`/panel/pos.html?id=${o.id}#invoice-detail`} aria-current={picked?.id===o.id?'location':undefined}><h3>فاکتور <bdi>{o.invoice_no}</bdi></h3><p className="sub">سفارش <bdi>{o.number}</bdi> · {o.name}</p><span className="tag">{states[o.state] ?? o.state}</span></Link>)}</div>}
+   </section>}
+   {picked && <section id="invoice-detail" className="box" aria-labelledby="invoice-title">
+    <div className="boxhead"><h2 id="invoice-title">فاکتور <bdi>{picked.invoice_no}</bdi></h2><span className="tag">{states[picked.state] ?? picked.state}</span></div>
+    <div className="stats"><div className="stat"><span className="sub">مبلغ کل</span><strong>{picked.total} {unit(picked.unit)}</strong></div><div className="stat"><span className="sub">ماندهٔ قابل پرداخت</span><strong>{remaining.toString()} {unit(picked.unit)}</strong></div></div>
+    <div className="split">
+     <section className="box" aria-labelledby="payment-history"><div className="boxhead"><h3 id="payment-history">سوابق پرداخت</h3></div>
+      {!payments.length ? <p className="note">پرداختی ثبت نشده است.</p> : payments.map(p=><details className="sitemap-group" key={p.id}><summary>{p.amount} {unit(picked.unit)} · {methods[p.method] ?? p.method} · {states[p.status] ?? p.status}</summary>
+       {p.reference && <p className="note">رسید: <bdi>{p.reference}</bdi></p>}{p.reason && <p className="note">علت: {p.reason}</p>}
+       {p.reference && p.status==='captured' && reverse.includes(picked.branch_id) && <form action={savePayment} className="note"><input type="hidden" name="id" value={picked.id}/><input type="hidden" name="action" value="reverse"/><input type="hidden" name="payment" value={p.id}/><label className="field">علت برگشت ثبت <input name="reason" maxLength={300} required/></label><div className="form-actions"><button className="btn" type="submit">برگشت ثبت (بدون انتقال وجه)</button></div></form>}
+      </details>)}
+     </section>
+     {record.includes(picked.branch_id) && remaining>0n && picked.state==='confirmed' && <section className="box" aria-labelledby="payment-entry"><div className="boxhead"><h3 id="payment-entry">ثبت پرداخت دستی</h3></div>
+      <form action={savePayment}><input type="hidden" name="id" value={picked.id}/><input type="hidden" name="action" value="record"/><input type="hidden" name="currency" value={picked.unit}/><input type="hidden" name="request" value={randomUUID()}/><div className="form-grid">
+       <label className="field wide">مبلغ ({unit(picked.unit)}) <input name="amount" inputMode="numeric" pattern="[1-9][0-9]{0,18}" required dir="ltr"/></label><label className="field wide">روش پرداخت <select name="method"><option value="cash">نقد</option><option value="card">کارت‌خوان</option></select></label><label className="field wide">شمارهٔ رسید (بدون شمارهٔ کارت) <input name="reference" maxLength={100} required/></label>
+      </div><div className="form-actions"><button className="btn primary" type="submit">ثبت دستی پرداخت</button></div></form>
+     </section>}
+    </div>
+   </section>}
+  </main>
+ );
 }
