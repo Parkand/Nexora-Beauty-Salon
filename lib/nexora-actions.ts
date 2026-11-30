@@ -56,16 +56,8 @@ export async function saveBranchSettings(f: FormData) {
   redirect(`${url}${outcome}`);
 }
 
-export async function signIn(f:FormData) {
-  await localPost();
-  const username = val(f,'username').toLowerCase();
-  const password = f.get('password');
-  const failure = '/customer/login.html?error=credentials';
-  if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username) || typeof password!=='string' || Buffer.byteLength(password)<12 || Buffer.byteLength(password)>256) redirect(failure);
-  const sql=db();
-  const old=await currentToken();
-  const next=newToken();
-  const who=await sql.begin(async tx=>{
+async function authenticate(username: string, password: string, old: string | undefined, next: string) {
+  return db().begin(async tx=>{
     // A single bounded local throttle prevents username spraying without creating buckets for arbitrary input.
     const [limit]=await tx`insert into salon.login_limits values ('local',1,now()+interval '5 minutes') on conflict (bucket) do update set attempt_count=case when salon.login_limits.window_until<=now() then 1 else least(salon.login_limits.attempt_count+1,101) end,window_until=case when salon.login_limits.window_until<=now() then now()+interval '5 minutes' else salon.login_limits.window_until end returning attempt_count`;
     if(limit.attempt_count>50) return 'throttled';
@@ -84,6 +76,21 @@ export async function signIn(f:FormData) {
     ) as manager`;
     return manager ? 'manager' : 'staff';
   });
+}
+
+export async function signIn(f:FormData) {
+  await localPost();
+  const username = val(f,'username').toLowerCase();
+  const password = f.get('password');
+  const failure = '/customer/login.html?error=credentials';
+  if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username) || typeof password!=='string' || Buffer.byteLength(password)<12 || Buffer.byteLength(password)>256) redirect(failure);
+  const old=await currentToken();
+  const next=newToken();
+  const who=await authenticate(username,password,old,next).catch(() => {
+    console.error('Nexora login: authentication transaction failed');
+    return 'unavailable' as const;
+  });
+  if(who==='unavailable') redirect('/customer/login.html?error=unavailable');
   if(who==='throttled') redirect('/customer/login.html?error=throttled');
   if(!who) redirect(failure);
   (await cookies()).set(cookieName,next,{httpOnly:true,sameSite:'strict',path:'/',maxAge:28800,secure:false});
