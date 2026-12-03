@@ -86,8 +86,13 @@
   },
   {
     "original": "index.html",
+    "route": "/index.html",
+    "source": "app/(suite)/index.html/page.tsx"
+  },
+  {
+    "original": "reference-ui/index.html",
     "route": "/",
-    "source": "app/(suite)/page.tsx"
+    "source": "app/(landing)/page.tsx"
   },
   {
     "original": "panel/accounting.html",

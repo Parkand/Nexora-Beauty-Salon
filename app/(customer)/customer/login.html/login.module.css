@@ -1,57 +1,83 @@
 .page {
-  width: min(100% - 2rem, 64rem);
+  --login-border: #c8957c65;
+  --login-surface: #fff8ef;
+  --login-input: #fffdf8;
+  --login-accent: #8a4d45;
+  --login-text: #2d201d;
+  --login-muted: #66514b;
+  --login-outer: #f7eee5;
+  --login-glow: #ead4c6;
+  --login-depth: #57332624;
+  --login-button: linear-gradient(110deg, #d49787, #e1a595 55%, #f1c5b4);
+  display: grid;
+  place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  align-items: center;
-  margin-inline: auto;
-  padding-block: clamp(1.25rem, 5vw, 4rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 0 0, var(--login-glow), transparent 64%), var(--login-outer);
+  color: var(--login-text);
+}
+
+:global([data-theme='dark']) .page {
+  --login-border: #d79d8559;
+  --login-surface: #1b1418;
+  --login-input: #151014;
+  --login-accent: #f3bdb0;
+  --login-text: #fbf1ec;
+  --login-muted: #c6b4b1;
+  --login-outer: #100d10;
+  --login-glow: #31201f;
+  --login-depth: #0006;
+  --login-button: linear-gradient(115deg, #c58678, #e4ac9e 55%, #f2b9aa);
 }
 
 .card {
   display: grid;
-  grid-template-columns: 1.08fr .92fr;
+  grid-template-columns: 1.05fr .95fr;
+  width: min(100%, 58rem);
   overflow: hidden;
-  border: 1px solid var(--stroke);
-  border-radius: clamp(1.2rem, 4vw, 2.25rem);
-  background: var(--surface);
-  box-shadow: 0 24px 72px var(--shadow);
+  border: 1px solid var(--login-border);
+  border-radius: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--login-surface);
+  box-shadow: 0 24px 65px var(--login-depth);
 }
 
-.content { min-width: 0; padding: clamp(1.3rem, 5vw, 4rem); }
-.back { display: inline-flex; gap: .45em; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: .88rem; }
+.content { min-width: 0; padding: clamp(1.2rem, 4.5vw, 3.5rem); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .75rem; }
+.back, .theme { display: inline-flex; gap: .4em; align-items: center; min-height: 2.75rem; color: var(--login-accent); font-size: .87rem; }
 .back:hover { text-decoration: underline; text-underline-offset: .25em; }
-.heading { margin-block: clamp(1rem, 3.4vw, 2.35rem) 1.35rem; }
-.heading h1 { font-size: clamp(1.65rem, 3.3vw, 2.65rem); letter-spacing: normal; }
-.heading > p:last-child { margin-block-start: .65rem; color: var(--muted); }
-.form { display: grid; gap: .95rem; }
-.form input[name] { min-height: 3.15rem; border-radius: .85rem; padding-inline: .85rem; }
-.form input:hover { border-color: var(--gold); }
-.form button { min-height: 3.2rem; margin-block-start: .3rem; }
-.alert { margin-block-end: 1rem; padding: .7rem .9rem; border: 1px solid var(--stroke); border-inline-start: .25rem solid var(--accent); border-radius: .8rem; color: var(--text); background: var(--soft); }
-.help { margin-block-start: 1.2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--stroke); color: var(--muted); font-size: .84rem; }
+.theme { background: transparent; border: 1px solid var(--login-border); border-radius: .85rem; padding-inline: .65rem; }
+.theme:hover { background: var(--login-outer); }
+.theme svg { width: 1.1rem; height: 1.1rem; }
+.heading { margin-block: clamp(1.1rem, 3.3vw, 2.25rem) 1.25rem; }
+.eyebrow { display: flex; align-items: center; gap: .5em; color: var(--login-accent); font-size: .83rem; }
+.eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px #d9927a78; }
+.heading h1 { margin-block: .25rem 0; font-size: clamp(1.55rem, 3.5vw, 2.5rem); line-height: 1.35; letter-spacing: normal; }
+.heading > p:last-child { margin-block-start: .55rem; color: var(--login-muted); }
+.form { display: grid; gap: .9rem; }
+.form input[name] { min-height: 3.05rem; border: 1px solid var(--login-border); border-radius: .85rem; padding-inline: .85rem; color: var(--login-text); background: var(--login-input); }
+.form input:hover { border-color: var(--login-accent); }
+.form button { min-height: 3.2rem; width: 100%; margin-block-start: .3rem; border: 1px solid var(--login-border); border-radius: 1rem; color: #261717; background: var(--login-button); font-weight: 700; }
+.form button:hover { filter: brightness(1.06); }
+.alert { margin-block-end: 1rem; padding: .7rem .9rem; border: 1px solid var(--login-border); border-inline-start: .25rem solid var(--login-accent); border-radius: .8rem; color: var(--login-text); background: var(--login-outer); }
+.help { margin-block-start: 1.15rem; padding-block-start: .85rem; border-block-start: 1px solid var(--login-border); color: var(--login-muted); font-size: .84rem; }
 
 .brandPanel {
   display: grid;
-  align-content: center;
+  align-items: end;
   justify-items: center;
-  gap: .65rem;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  text-align: center;
-  border-inline-start: 1px solid var(--stroke);
-  color: var(--accent);
-  background:
-    radial-gradient(ellipse at 45% 33%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 65%),
-    linear-gradient(150deg, var(--side), var(--soft));
+  padding: clamp(1.2rem, 4vw, 2.8rem);
+  border-inline-start: 1px solid var(--login-border);
+  background: linear-gradient(0deg, #170d12ec, #170d1200 62%), url('/reference-ui/assets/portrait.webp') center 38% / cover, #422a2c;
+  color: #ffe2d7;
 }
-.flower { width: min(85%, 14.5rem); height: auto; stroke-width: 1.15; }
-.wordmark { font: 600 clamp(1.35rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: .17em; }
-.wordmark span { display: block; margin-block-start: .3rem; font: 700 .65rem/1.45 Arial, sans-serif; letter-spacing: .24em; }
-.tagline { color: var(--muted); font-size: .87rem; }
+.brandCopy { display: flex; align-items: center; gap: .55rem; direction: ltr; text-align: left; }
+.mark { flex: none; width: 2.6rem; height: 2.6rem; }
+.wordmark { font: 700 clamp(1.35rem, 3vw, 2.05rem)/1 Arial, sans-serif; letter-spacing: .05em; }
+.wordmark span { display: block; margin-block-start: .35rem; font: 600 .66rem/1 Arial, sans-serif; letter-spacing: .26em; }
 
 @media (max-width: 700px) {
-  .card { grid-template-columns: minmax(0, 1fr); }
-  .brandPanel { grid-row: 1; border-inline-start: 0; border-block-end: 1px solid var(--stroke); padding-block: 1.05rem; gap: .32rem; }
-  .flower { width: 4rem; }
-  .tagline { display: none; }
+  .card { grid-template-columns: minmax(0, 1fr); max-width: 29rem; }
+  .brandPanel { grid-row: 1; min-height: clamp(8rem, 37vw, 11rem); border-inline-start: 0; border-block-end: 1px solid var(--login-border); justify-items: start; background-position: center, center 36%; }
+  .mark { width: 2.1rem; height: 2.1rem; }
 }

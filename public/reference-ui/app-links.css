@@ -1,0 +1,21 @@
+/* App-only links; keep the ZIP's original layout, imagery and theme styles intact. */
+.header-account {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--rose);
+}
+.header-account:hover { background: color-mix(in srgb, var(--rose) 10%, transparent); }
+.header-account svg { width: 20px; height: 20px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: end; gap: .45rem 1rem; }
+.footer-links a:hover { color: var(--rose); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 700px) {
+  .header-account { display: none; }
+  .footer-links { justify-content: start; }
+}
+@media (max-width: 350px) {
+  .booking-tools .theme-toggle span { display: none; }
+}

@@ -1,6 +1,6 @@
 'use client';
 import { createContext, createElement, useContext, type ReactNode, type CSSProperties } from 'react';
-import { services, staff, slots, landingUrl, landingPanels, money } from './reference-data';
+import { services, staff, slots, landingUrl, landingPanels, liveBookingUrl, loginUrl, money } from './reference-data';
 import type { useReferencePage } from './use-reference-page';
 
 const paths: Record<string,string> = {
@@ -50,11 +50,11 @@ export function ReferenceDialog(){
   case 'gallery':title='گالری خدمات';body=<div className="dialog-list" style={{gridTemplateColumns:'repeat(3,1fr)',textAlign:'center'}}>{services.map(x=><div key={x.id}><Pic name={x.id} alt={x.name}/><p>{x.name}</p></div>)}</div>;break;
   case 'about':title='درباره نکسورا';body=<p>نکسورا، نمونهٔ رابط رزرو سالن زیبایی برای انتخاب خدمات، متخصص و ساعت مراجعه است.</p>;break;
   case 'contact':title='تماس با ما';body=<p>اطلاعات تماس سالن در تصویر مرجع مشخص نشده است.</p>;break;
-  case 'account':title='حساب کاربری';body=<p>این نسخه مستقل است و به سامانهٔ ورود یا حساب کاربران متصل نیست.</p>;break;
+  case 'account':title='حساب کاربری';body=<div className="dialog-list"><a href={s.hrefFor(loginUrl)}>ورود به حساب نکسورا</a></div>;break;
   case 'search':{title='جست‌وجوی خدمات';const hits=s.searchResults;body=<><label htmlFor="searchInput">نام خدمت</label><input type="search" id="searchInput" placeholder="مثلاً کاشت ناخن" value={s.query} onChange={e=>s.setQuery(e.target.value)} ref={s.searchInput}/><div className="dialog-list" id="searchResults">{hits.length?hits.map(x=><button key={x.id} type="button" data-search-result={x.id} onClick={()=>s.selectResult(x.id)}>{x.name}</button>):<p>نتیجه‌ای پیدا نشد.</p>}</div></>;break;}
   case 'later':title='مراجعه در زمان دیگر';body=<><p>اگر هنوز زمان مراجعه را نمی‌دانید، می‌توانید ساعت را فعلاً بدون انتخاب بگذارید.</p><div className="dialog-list"><button id="clearTime" onClick={s.deferSlot}>زمان را بعداً انتخاب می‌کنم</button></div></>;break;
   case 'deposit':title='بیعانه رزرو';body=<p>بیعانهٔ این انتخاب {money(s.deposit)} است و از مبلغ نهایی کسر می‌شود.</p>;break;
-  case 'pay':title='پیش‌نمایش تأیید نوبت';body=<><p><strong>خدمات:</strong> {s.current.map(x=>x.name).join('، ')}</p><p><strong>متخصص:</strong> {staff.find(x=>x.id===s.specialist)?.name}</p><p><strong>ساعت:</strong> {s.slot===null?'':slots[s.slot]}</p><p><strong>مبلغ کل:</strong> {money(s.total)}</p><p><strong>بیعانه:</strong> {money(s.deposit)}</p><p>این نسخه به سامانهٔ رزرو یا درگاه پرداخت متصل نیست و مبلغی دریافت نمی‌شود.</p></>;break;
+  case 'pay':title='پیش‌نمایش تأیید نوبت';body=<><p><strong>خدمات:</strong> {s.current.map(x=>x.name).join('، ')}</p><p><strong>متخصص:</strong> {staff.find(x=>x.id===s.specialist)?.name}</p><p><strong>ساعت:</strong> {s.slot===null?'':slots[s.slot]}</p><p><strong>مبلغ کل:</strong> {money(s.total)}</p><p><strong>بیعانه:</strong> {money(s.deposit)}</p><p>این صفحه فقط پیش‌نمایش رزرو است؛ نوبتی ثبت نمی‌شود و مبلغی دریافت نمی‌شود.</p><div className="dialog-list"><a href={s.hrefFor(liveBookingUrl)}>انتخاب خدمات در سامانهٔ رزرو نکسورا</a></div></>;break;
  }
  const titleId=s.booking?'dialogTitle':'panel-title';
  return <dialog className={s.booking?'dialog':undefined} id={s.booking?'dialog':'panel'} aria-labelledby={titleId} ref={s.dialog} onClick={s.onDialogClick} onClose={s.onDialogClose}><form method="dialog"><button className={s.booking?'icon-btn close':'icon-button close'} aria-label={s.booking?'بستن پنجره':'بستن'}>{s.booking?<Icon name="close"/>:<svg aria-hidden="true"><use href="#i-close"/></svg>}</button></form><h2 id={titleId}>{title}</h2><div id={s.booking?'dialogBody':'panel-body'}>{body}</div></dialog>;

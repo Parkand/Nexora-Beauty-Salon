@@ -5,7 +5,6 @@ const config: NextConfig = {
   experimental: { cpus: 2 },
   async rewrites() {
     return [
-      {source:'/index.html',destination:'/'},
       {source:'/panel',destination:'/panel/index.html'},
       {source:'/customer',destination:'/customer/index.html'},
       {source:'/reference-ui',destination:'/reference-ui/index.html'},
