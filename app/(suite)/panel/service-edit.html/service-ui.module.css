@@ -20,3 +20,7 @@
 .scroll th{background:var(--soft);color:var(--text)}.scroll small{display:block}
 .workspace small{color:var(--muted)}.workspace a{text-underline-offset:.2em}.workspace button:disabled{opacity:.65}
 @media(max-width:760px){.layout,.grid{grid-template-columns:minmax(0,1fr)}.preview{padding:12px 15px}.preview h3,.preview p{display:inline-block;margin:.3em .5em}.preview small{display:block}.save{position:sticky;bottom:6px;z-index:2}.bar{gap:.5rem}.scroll th,.scroll td{padding:.55rem;font-size:.9rem}.scroll table{min-width:450px}}
+
+/* Nexora floral cards v1 */
+.card { composes: nx-floral-form from global; }
+.preview { composes: nx-floral-card from global; }

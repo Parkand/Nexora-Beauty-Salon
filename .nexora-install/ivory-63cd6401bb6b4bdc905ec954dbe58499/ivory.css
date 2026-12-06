@@ -1,0 +1,17 @@
+/* Nexora ivory background v1 */
+@media screen and (forced-colors: none) {
+  :root:not([data-theme="dark"]) body {
+    isolation: isolate;
+    background-color: #f5ece1;
+  }
+  :root:not([data-theme="dark"]) body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url('./ivory-v1/flowers.webp') left bottom / min(17vw,28vh,290px) auto no-repeat,
+                url('./ivory-v1/mirror.webp') right center / min(13vw,245px) 100% no-repeat,
+                radial-gradient(ellipse at 64% 32%, #fffaf1, #f5ece1 59%, #e8d9ca);
+  }
+}
