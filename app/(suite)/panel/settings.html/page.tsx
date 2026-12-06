@@ -1,3 +1,4 @@
+import SharedFrame from '@/components/nexora-frame/SharedFrame';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -45,7 +46,7 @@ export default async function Page({searchParams}: {
   const message = selected && typeof result === 'string' && Object.hasOwn(messages, result)
     ? messages[result as keyof typeof messages] : null;
 
-  return <main className="public narrow" dir="rtl">
+  return <SharedFrame><div className="public narrow" dir="rtl">
     <header className="intro">
       <div className="intro-copy"><p className="eyebrow">پنل شعبه</p><h1>تنظیمات شعبه</h1></div>
       <div className="actions">
@@ -75,5 +76,5 @@ export default async function Page({searchParams}: {
             </form>
           </section>}
       </>}
-  </main>;
+  </div></SharedFrame>;
 }

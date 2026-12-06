@@ -1,3 +1,4 @@
+import SharedFrame from '@/components/nexora-frame/SharedFrame';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
@@ -22,7 +23,7 @@ export default async function POS({searchParams}:{searchParams:Promise<{id?:stri
  const payments=picked ? await sql`select p.id,p.amount,p.method,p.status,l.reference,l.reason from salon.payments p left join salon.manual_payment_log l on l.payment_id=p.id where p.order_id=${picked.id} order by p.created_at desc,p.id` : [];
  const remaining=picked ? BigInt(picked.total)-payments.reduce((s,p)=>s+(p.status==='captured'?BigInt(p.amount):0n),0n) : 0n;
  return (
-  <main className="public" dir="rtl">
+  <SharedFrame><div className="public" dir="rtl">
    <header className="intro">
     <div className="intro-copy"><p className="eyebrow">مدیریت شعبه</p><h1>صندوق و پرداخت‌ها</h1><p className="lede">ثبت و برگشت پرداخت دستی فاکتورها؛ هیچ وجهی از طریق سامانه جابه‌جا نمی‌شود.</p></div>
     <div className="actions"><Link className="btn" href="/">صفحهٔ اصلی</Link><form action={signOut}><button className="btn" type="submit">خروج</button></form></div>
@@ -56,6 +57,6 @@ export default async function POS({searchParams}:{searchParams:Promise<{id?:stri
      </section>}
     </div>
    </section>}
-  </main>
+  </div></SharedFrame>
  );
 }

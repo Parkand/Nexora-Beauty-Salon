@@ -1,0 +1,225 @@
+[
+ [
+  "عملیات",
+  [
+   [
+    "/panel/index.html",
+    "داشبورد مدیریت"
+   ],
+   [
+    "/panel/calendar.html",
+    "تقویم نوبت‌دهی"
+   ],
+   [
+    "/panel/appointments.html",
+    "فهرست رزروها"
+   ],
+   [
+    "/panel/appointment-new.html",
+    "ثبت نوبت توسط پذیرش"
+   ],
+   [
+    "/panel/appointment.html",
+    "جزئیات نوبت NX-1042"
+   ],
+   [
+    "/panel/waitlist.html",
+    "لیست انتظار و جابه‌جایی"
+   ],
+   [
+    "/panel/service-run.html",
+    "پذیرش و اجرای خدمت"
+   ]
+  ]
+ ],
+ [
+  "کاتالوگ و منابع",
+  [
+   [
+    "/panel/services.html",
+    "کاتالوگ خدمات"
+   ],
+   [
+    "/panel/service-edit.html",
+    "تعریف خدمت و قیمت‌گذاری"
+   ],
+   [
+    "/panel/service-edit.html?view=categories",
+    "دسته‌بندی خدمات"
+   ],
+   [
+    "/panel/service-edit.html?view=types",
+    "نوع‌های خدمت"
+   ],
+   [
+    "/panel/service-stages.html",
+    "مراحل خدمت و مواد استاندارد"
+   ],
+   [
+    "/panel/resources.html",
+    "منابع، صندلی و تجهیزات"
+   ],
+   [
+    "/panel/floor.html",
+    "نقشهٔ سالن و لاین‌ها"
+   ],
+   [
+    "/panel/maintenance.html",
+    "خرابی و سرویس تجهیزات"
+   ],
+   [
+    "/panel/branches.html",
+    "شعب و تنظیم ظرفیت"
+   ]
+  ]
+ ],
+ [
+  "تیم و قراردادها",
+  [
+   [
+    "/panel/staff.html",
+    "پرسنل و متخصصان"
+   ],
+   [
+    "/panel/staff-profile.html",
+    "پروندهٔ متخصص"
+   ],
+   [
+    "/panel/shifts.html",
+    "شیفت، حضور و مرخصی"
+   ],
+   [
+    "/panel/contracts.html",
+    "قراردادهای صندلی و لاین"
+   ],
+   [
+    "/panel/contract-edit.html",
+    "تعریف اجاره و قواعد قرارداد"
+   ]
+  ]
+ ],
+ [
+  "مالی",
+  [
+   [
+    "/panel/commission.html",
+    "قواعد پورسانت"
+   ],
+   [
+    "/panel/settlements.html",
+    "تسویه، اجاره و بدهی‌ها"
+   ],
+   [
+    "/panel/settlement.html",
+    "فیش تسویهٔ ST-032"
+   ],
+   [
+    "/panel/pos.html",
+    "صندوق و فروش"
+   ],
+   [
+    "/panel/invoice.html",
+    "فاکتور، تخفیف و چندپرداختی"
+   ],
+   [
+    "/panel/cash-close.html",
+    "پرداخت، بازپرداخت و بستن صندوق"
+   ],
+   [
+    "/panel/accounting.html",
+    "دفتر مالی و سند حسابداری"
+   ]
+  ]
+ ],
+ [
+  "رابطه با مشتری",
+  [
+   [
+    "/panel/customers.html",
+    "مدیریت مشتریان"
+   ],
+   [
+    "/panel/customer.html",
+    "پروندهٔ مشتری"
+   ],
+   [
+    "/panel/customer-edit.html",
+    "پروفایل، رضایت و ترجیحات"
+   ],
+   [
+    "/panel/crm.html",
+    "CRM و پیگیری مشتری"
+   ],
+   [
+    "/panel/segments.html",
+    "سگمنت و چرخهٔ عمر مشتری"
+   ],
+   [
+    "/panel/loyalty.html",
+    "باشگاه مشتریان و کیف پول"
+   ],
+   [
+    "/panel/quality.html",
+    "کیفیت، رضایت و شکایت"
+   ]
+  ]
+ ],
+ [
+  "رشد و انبار",
+  [
+   [
+    "/panel/campaigns.html",
+    "بازاریابی و کمپین‌ها"
+   ],
+   [
+    "/panel/campaign-edit.html",
+    "طراحی کمپین و آزمون A/B"
+   ],
+   [
+    "/panel/inventory.html",
+    "انبار و مواد مصرفی"
+   ],
+   [
+    "/panel/stock-move.html",
+    "ثبت خرید، مصرف، ضایعات و انتقال"
+   ],
+   [
+    "/panel/suppliers.html",
+    "تأمین‌کنندگان و خرید"
+   ]
+  ]
+ ],
+ [
+  "تحلیل و تنظیمات",
+  [
+   [
+    "/panel/reports.html",
+    "گزارش‌ها و سودآوری"
+   ],
+   [
+    "/panel/report-detail.html",
+    "گزارش بهره‌وری صندلی و لاین"
+   ],
+   [
+    "/panel/notifications.html",
+    "اعلان‌ها و قالب پیام"
+   ],
+   [
+    "/panel/roles.html",
+    "نقش‌ها و محدودهٔ دسترسی"
+   ],
+   [
+    "/panel/audit.html",
+    "ممیزی تغییرات و امنیت"
+   ],
+   [
+    "/panel/policies.html",
+    "سیاست‌های رزرو و لاین آقایان"
+   ],
+   [
+    "/panel/settings.html",
+    "پیکربندی و یکپارچه‌سازی‌ها"
+   ]
+  ]
+ ]
+]

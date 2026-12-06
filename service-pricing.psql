@@ -1,0 +1,22 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SET LOCAL lock_timeout='5s';
+SELECT pg_advisory_xact_lock(40821501);
+DO $$ BEGIN
+ IF current_database()<>'nexora_beauty_salon' OR NOT EXISTS(SELECT FROM nexora_meta.schema_migrations WHERE version='0004_branch_manager') THEN RAISE EXCEPTION 'Expected Nexora database with migration 0004'; END IF;
+END $$;
+SELECT EXISTS(SELECT FROM nexora_meta.schema_migrations WHERE version='svc_preview_v1') AS applied \gset
+\if :applied
+\else
+ALTER TABLE salon.branch_services
+ ADD COLUMN display_name text, ADD COLUMN category text NOT NULL DEFAULT '', ADD COLUMN variant text NOT NULL DEFAULT '',
+ ADD COLUMN buffer_minutes integer NOT NULL DEFAULT 0 CHECK(buffer_minutes>=0), ADD COLUMN notice_minutes integer NOT NULL DEFAULT 0 CHECK(notice_minutes>=0),
+ ADD COLUMN online_policy text NOT NULL DEFAULT 'غیرفعال', ADD COLUMN price_rule text NOT NULL DEFAULT 'پایه', ADD COLUMN audience text NOT NULL DEFAULT 'مطابق سیاست شعبه', ADD COLUMN materials text NOT NULL DEFAULT '', ADD COLUMN edit_version bigint NOT NULL DEFAULT 1;
+INSERT INTO salon.permissions VALUES ('nexora.service_pricing.manage','مدیریت خدمات و قیمت شعبه');
+INSERT INTO salon.role_permissions VALUES ('nexora.branch_manager','nexora.service_pricing.manage');
+GRANT SELECT ON salon.services,salon.branch_services TO nexora_beauty_app;
+GRANT INSERT(id,code,name) ON salon.services TO nexora_beauty_app;
+GRANT INSERT(branch_id,service_id,duration_minutes,price_amount,price_unit,display_name,category,variant,buffer_minutes,notice_minutes,online_policy,price_rule,audience,materials), UPDATE(duration_minutes,price_amount,price_unit,display_name,category,variant,buffer_minutes,notice_minutes,online_policy,price_rule,audience,materials,active,edit_version) ON salon.branch_services TO nexora_beauty_app;
+INSERT INTO nexora_meta.schema_migrations(version) VALUES ('svc_preview_v1');
+\endif
+COMMIT;

@@ -1,5 +1,6 @@
 'use server';
 
+import { serviceOrigin } from './service-config';
 import { randomUUID } from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -78,11 +79,14 @@ async function authenticate(username: string, password: string, old: string | un
   });
 }
 
-export async function signIn(f:FormData) {
-  await localPost();
+export async function signIn(f:FormData) { return login(f,false); }
+export async function signInForServices(f:FormData) { return login(f,true); }
+async function login(f:FormData, services:boolean) {
+  await serviceOrigin();
   const username = val(f,'username').toLowerCase();
   const password = f.get('password');
-  const failure = '/customer/login.html?error=credentials';
+  const formPath = services ? '/panel/service-login.html' : '/customer/login.html';
+  const failure = `${formPath}?error=credentials`;
   if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username) || typeof password!=='string' || Buffer.byteLength(password)<12 || Buffer.byteLength(password)>256) redirect(failure);
   const old=await currentToken();
   const next=newToken();
@@ -90,14 +94,14 @@ export async function signIn(f:FormData) {
     console.error('Nexora login: authentication transaction failed');
     return 'unavailable' as const;
   });
-  if(who==='unavailable') redirect('/customer/login.html?error=unavailable');
-  if(who==='throttled') redirect('/customer/login.html?error=throttled');
+  if(who==='unavailable') redirect(`${formPath}?error=unavailable`);
+  if(who==='throttled') redirect(`${formPath}?error=throttled`);
   if(!who) redirect(failure);
   (await cookies()).set(cookieName,next,{httpOnly:true,sameSite:'strict',path:'/',maxAge:28800,secure:false});
-  redirect(who==='manager' ? branchSettingsPath : who==='staff' ? base : '/customer/my-orders.html');
+  redirect(who==='manager' ? (services ? '/panel/service-edit.html' : branchSettingsPath) : who==='staff' ? base : '/customer/my-orders.html');
 }
 export async function signOut() {
-  await localPost();
+  await serviceOrigin();
   const token=await currentToken();
   if(token && /^[a-f0-9]{64}$/.test(token)) await db()`delete from salon.local_sessions where token_digest=${digest(token)}`;
   (await cookies()).delete(cookieName);

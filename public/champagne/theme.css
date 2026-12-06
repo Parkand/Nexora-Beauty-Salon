@@ -1,0 +1,9 @@
+@font-face{font-family:ChampagneVazirmatn;src:url('/champagne/vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{font-family:ChampagneVazirmatn,Vazir,Tahoma,sans-serif}
+:root:not([data-theme=dark]){--bg:#f4e8d7;--side:#fff7eb;--surface:#fffbf5;--soft:#f3e4cd;--text:#34271f;--muted:#665449;--accent:#754722;--stroke:#d8bfa1;--gold:#aa794a;--btn:#f4d9ac;--btn2:#dfb67e;--ink:#33261e;--brown:#745034;--copper:#ac784d}
+:root:not([data-theme=dark]) :is(.stat,.box,.side,.invoice,.sheet){background:linear-gradient(145deg,#fffdf9ee,#fbefdedf);border-color:#d7bea0;box-shadow:0 9px 26px #70482014,inset 0 1px #fff;backdrop-filter:blur(10px)}
+:root:not([data-theme=dark]) .services .card.active{background:linear-gradient(150deg,#fffaf1,#f4dfc3);border-color:#926236;box-shadow:inset 0 0 0 1px #926236}
+:root:not([data-theme=dark]) :is(.pay,.time.active){background:linear-gradient(110deg,#775232,#865e38);color:#fffaf2}
+:root:not([data-theme=dark]) .navlink[aria-current]{border-inline-start:3px solid var(--accent);background:#f5e4ca}
+:root:not([data-theme=dark]) .stat{border-block-start:3px solid var(--gold)}
+@media(prefers-reduced-transparency:reduce){:root:not([data-theme=dark]) :is(.stat,.box,.side,.invoice,.sheet){backdrop-filter:none;background:#fff9ef}}
