@@ -31,6 +31,10 @@ export function useAppearance(reference = false) {
     document.documentElement.dataset.theme = mode;
     if (reference) document.querySelector('meta[name="theme-color"]')?.setAttribute('content',mode==='dark'?'#151013':'#fbf4ea');
   },[mode,state.ready,reference]);
+  useLayoutEffect(()=>{
+    const choose=(e:Event)=>{const m=(e as CustomEvent).detail;if((m==='light'||m==='dark') && m!==mode)toggle()};
+    window.addEventListener('nx-palette-mode',choose);return ()=>window.removeEventListener('nx-palette-mode',choose);
+  },[mode]);
   function toggle() {
     const manual = mode==='dark'?'light':'dark';
     try { localStorage.setItem(key,manual); } catch { /* URL still carries the choice */ }
