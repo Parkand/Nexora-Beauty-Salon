@@ -18,7 +18,7 @@ function Pic({name,alt=''}:{name:string;alt?:string}){return <img src={'/referen
 const Context=createContext<ReturnType<typeof useReferencePage>|null>(null);
 const useUI=()=>useContext(Context)!;
 export function ReferenceProvider({state,children}:{state:ReturnType<typeof useReferencePage>;children:ReactNode}){return <Context.Provider value={state}>{children}</Context.Provider>;}
-export function ReferenceTheme(){const {appearance}=useUI();const opposite=appearance.mode==='dark'?'light':'dark', word=opposite==='light'?'تم روشن':'تم تیره';return <button className="theme-toggle" type="button" data-theme-toggle="" aria-label={'تغییر به '+word} title={'تغییر به '+word} onClick={appearance.toggle}><Icon name={opposite}/><span>{word}</span></button>;}
+export function ReferenceTheme(){const {appearance}=useUI();const opposite=appearance.mode==='dark'?'light':'dark', word=opposite==='light'?'تم روشن':'تم تیره';return <button className="theme-toggle" type="button" data-theme-toggle="" aria-label={'تغییر به '+word} title={'تغییر به '+word} onClick={appearance.toggle}><Icon name={opposite}/></button>;}
 type StyledAttribute = CSSProperties & Partial<Record<`--${string}`, string>>;
 type ReferenceAttrs = {href:string; style?: StyledAttribute; [key:string]:unknown};
 export function ReferenceLink({attrs,children}:{attrs:ReferenceAttrs;children:ReactNode}){const s=useUI(), nav=attrs['data-nav'];return <a {...attrs} href={s.hrefFor(attrs.href)} onClick={typeof nav==='string'?(e)=>{e.preventDefault();s.navigate(nav);}:undefined}>{children}</a>;}
