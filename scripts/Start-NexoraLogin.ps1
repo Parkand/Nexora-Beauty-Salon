@@ -25,9 +25,16 @@ if (-not $Build -and -not (Test-Path -LiteralPath (Join-Path $project '.next\BUI
 $previousUrl = [Environment]::GetEnvironmentVariable('NEXORA_DATABASE_URL', 'Process')
 Push-Location -LiteralPath $project
 try {
+    # Nexora DPAPI v3: CurrentUser, scoped by account and port
+    $dir = Join-Path $project '.nexora-private'
+    $cache = Join-Path $dir ("login-" + [Security.Principal.WindowsIdentity]::GetCurrent().User.Value + "-$PgPort.dpapi")
+    $cached = Test-Path -LiteralPath $cache -PathType Leaf
+    if ($cached) { $password = ConvertTo-SecureString (Get-Content -Raw -LiteralPath $cache).Trim() } else {
     $password = Read-Host 'PostgreSQL password for nexora_beauty_app (not postgres or the website account)' -AsSecureString
+    }
     try {
         if ($password.Length -eq 0) { throw 'Password is empty.' }
+        if (-not $cached) { $sealed = ConvertFrom-SecureString $password }
         $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($password)
         try {
             $encoded = [Uri]::EscapeDataString([Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr))
@@ -42,7 +49,14 @@ try {
 
     $env:NEXORA_DATABASE_URL = $runtimeUrl
     & $node (Join-Path $PSScriptRoot 'nexora-check-login-db.mjs')
-    if ($LASTEXITCODE -ne 0) { throw 'Site not started: PostgreSQL preflight failed.' }
+    if ($LASTEXITCODE -ne 0) { throw 'Site not started: PostgreSQL preflight failed. If your password changed, delete your .nexora-private/login-*.dpapi file and retry.' }
+    if (-not $cached) {
+        [IO.Directory]::CreateDirectory($dir) | Out-Null
+        [IO.File]::WriteAllText((Join-Path $dir '.gitignore'), "*
+")
+        [IO.File]::WriteAllText($cache, $sealed)
+        Remove-Variable sealed
+    }
     if ($Build) {
         Remove-Item Env:\NEXORA_DATABASE_URL -ErrorAction SilentlyContinue
         & $npm run build
