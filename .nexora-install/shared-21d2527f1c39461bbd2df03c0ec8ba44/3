@@ -1,0 +1,4 @@
+.nxCustomerHome .nxHomeEntries{position:absolute;bottom:1rem;left:1rem;display:flex;flex-wrap:wrap;gap:.5rem;max-width:45%;z-index:1}.nxCustomerHome .nxHomeEntries svg{width:20px;height:20px;flex:none}.nxHomeEntries>a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media(max-width:900px){.nxCustomerHome .hero{flex-direction:column;align-items:stretch}.nxCustomerHome .nxHomeEntries{position:static;max-width:100%;margin:0 auto 1rem 1rem}.nxCustomerHome .herocopy{width:100%}}@media(max-width:420px){.nxCustomerHome .nxHomeEntries{flex-direction:column}}
+
+.nxHomeEntries>a.btn{background:var(--surface);color:var(--accent);border:1px solid var(--stroke)}

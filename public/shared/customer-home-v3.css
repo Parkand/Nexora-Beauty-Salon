@@ -1,12 +1,4 @@
-@media screen and (forced-colors:none){
-html:root body.public-page:has(#main.nxCustomerHome){isolation:isolate;background-color:var(--bg);background-image:none}
-html:root body.public-page:has(#main.nxCustomerHome)::before{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('/champagne/ivory-v1/flowers.webp') left bottom / clamp(84px,16vw,260px) auto no-repeat,url('/champagne/ivory-v1/mirror.webp') right center / clamp(65px,12vw,190px) 100% no-repeat,radial-gradient(ellipse at 65% 25%,var(--surface),var(--bg) 60%,var(--soft));opacity:1}
-html:root[data-theme=dark] body.public-page:has(#main.nxCustomerHome)::before{opacity:.37}
-#main.nxCustomerHome :is(.box,.cardlink){position:relative;padding-bottom:max(2.6rem,40px)}
-#main.nxCustomerHome :is(.box,.cardlink)::after{content:"";position:absolute;left:8px;bottom:3px;width:48px;height:34px;background:url('/champagne/ivory-v1/flowers.webp') left bottom/contain no-repeat;pointer-events:none}
-html:root #main.nxCustomerHome .hero .nxHomeEntries>a.btn{background:linear-gradient(115deg,#ffe7d4,#e9b998);color:#462a23;border:1px solid #b78068;box-shadow:0 2px 8px #33201828}
-html:root[data-theme=dark] #main.nxCustomerHome .hero .nxHomeEntries>a.btn{background:linear-gradient(115deg,#865047,#683d39);color:#fff3e9;border-color:#d6a994}
-html:root[data-palette=cherry] #main.nxCustomerHome .hero .nxHomeEntries>a.btn{background:linear-gradient(115deg,#ffdde1,#edafbc);color:#582736}
-html:root[data-theme=dark][data-palette=cherry] #main.nxCustomerHome .hero .nxHomeEntries>a.btn{background:linear-gradient(115deg,#854655,#653442);color:#fff1f4}}
 .nxCustomerHome .nxHomeEntries{position:absolute;bottom:1rem;left:1rem;display:flex;flex-wrap:wrap;gap:.5rem;max-width:45%;z-index:1}.nxCustomerHome .nxHomeEntries svg{width:20px;height:20px;flex:none}.nxHomeEntries>a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 @media(max-width:900px){.nxCustomerHome .hero{flex-direction:column;align-items:stretch}.nxCustomerHome .nxHomeEntries{position:static;max-width:100%;margin:0 auto 1rem 1rem}.nxCustomerHome .herocopy{width:100%}}@media(max-width:420px){.nxCustomerHome .nxHomeEntries{flex-direction:column}}
+
+.nxHomeEntries>a.btn{background:var(--surface);color:var(--accent);border:1px solid var(--stroke)}

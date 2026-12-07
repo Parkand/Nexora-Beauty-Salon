@@ -16,11 +16,11 @@ export function useAppearance(reference = false) {
     let stored: string | null = null;
     try { stored = localStorage.getItem(key); } catch { /* storage may be unavailable */ }
     const incoming = url.searchParams.get('theme');
-    const manual = isMode(incoming) ? incoming : isMode(stored) ? stored : null;
+    const manual = isMode(stored) ? stored : isMode(incoming) ? incoming : 'light';
     update({manual,system:media.matches?'dark':'light',search:url.search,hash:url.hash,ready:true});
     const onSystem = () => update(p=>({...p,system:media.matches?'dark':'light'}));
     const onStorage = (event: StorageEvent) => {
-      if (reference && event.key === key) update(p=>({...p,manual:isMode(event.newValue)?event.newValue:null}));
+      if (event.key === key) update(p=>({...p,manual:isMode(event.newValue)?event.newValue:'light'}));
     };
     media.addEventListener('change', onSystem);
     window.addEventListener('storage', onStorage);

@@ -1,0 +1,2 @@
+/* Shared champagne surfaces. The artwork is supplied by champagne/theme.css. */
+html:root[data-palette=gold][data-theme=dark]{--bg:#302820;--side:#392f26;--surface:#42362c;--soft:#4b3d30;--text:#fff5e6;--muted:#ddccb7;--accent:#efc891;--stroke:#816b53;--gold:#d4ad76;--btn:#efd2a6;--btn2:#d3af7d;--ink:#352719;--brown:#ddc19d;--copper:#d1a472}
